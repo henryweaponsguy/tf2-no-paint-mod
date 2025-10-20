@@ -1,0 +1,14 @@
+services:
+  tf2-no-paint-mod:
+    image: tf2-no-paint-mod:latest
+    build: .
+    container_name: tf2-no-paint-mod
+    volumes:
+      - ${HOME}/.steam/steam/steamapps/common/Team Fortress 2/tf:/tfmod/tf:ro
+      - ./out:/out
+    security_opt:
+      - "no-new-privileges=true"
+    cap_drop:
+          - ALL
+    tmpfs:
+      - /tmp
